@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ - XOPSCAMACC</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/index.css"> <link rel="stylesheet" href="/user/css/lienhe.css">  </head>
+<body>
+
+  <!-- HEADER ĐƠN GIẢN -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo">
+        <div class="logo-icon">X</div>
+        <span class="logo-text">XOPSCAMACC</span>
+      </div>
+      <nav class="nav">
+        <a href="/index.html">Trang chủ</a>
+        <a href="/user/html/huongdanmuaacc.html">Hướng dẫn</a>
+        <a href="/user/html/lienhe.html">Liên hệ</a>
+        <a href="/user/html/naptien.html">Nạp tiền</a>
+      </nav>
+      <div class="auth" id="auth-section">
+                <a class="btn-outline" href="login.html">Đăng Nhập</a>
+                <a class="btn-primary" href="register.html">Đăng Ký</a>
+            </div>
+    </div>
+  </header>
+
+  <main class="contact-page">
+
+    <!-- HERO -->
+    <section class="contact-hero">
+      <div class="contact-container">
+        <h1>Liên hệ hỗ trợ</h1>
+        <p>
+          Nếu bạn gặp vấn đề trong quá trình nạp tiền, mua acc hoặc sử dụng dịch vụ,
+          hãy liên hệ với XOPSCAMACC qua các kênh dưới đây. Admin hỗ trợ nhanh – nhiệt tình.
+        </p>
+      </div>
+    </section>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <section class="contact-main">
+      <div class="contact-container contact-grid">
+
+        <!-- THÔNG TIN LIÊN HỆ -->
+        <div class="contact-card">
+          <h2>Thông tin liên hệ</h2>
+          <p><b>Chủ shop:</b> Hoàng Tuấn Hưng</p>
+          <p><b>Địa chỉ:</b> Cẩm Sơn, Anh Sơn, Nghệ An</p>
+
+          <div class="contact-info-block">
+            <p><b>Hotline / Zalo:</b> <span class="hl">0966 344 123</span></p>
+            <p><b>Email:</b> <span class="hl">support@xopscamacc.vn</span></p>
+            <p><b>Thời gian làm việc:</b> Giao dịch tự động 24/24 – hỗ trợ khi online.</p>
+          </div>
+
+          <h3>Kênh liên lạc nhanh</h3>
+          <ul class="contact-list">
+            <li>💬 <b>Facebook:</b> Fanpage XOPSCAMACC</li>
+            <li>💬 <b>Zalo:</b> 0966 344 123</li>
+            <li>💬 <b>Messenger:</b> Nút chat trên góc phải màn hình</li>
+          </ul>
+
+          <p class="contact-note">
+            Khi nhắn tin, vui lòng gửi kèm: <b>tên tài khoản</b> trên shop,
+            <b>ID đơn hàng</b> hoặc <bảnh chụp màn hình lỗi</b> để được hỗ trợ nhanh hơn.
+          </p>
+        </div>
+
+        <!-- FORM GỬI YÊU CẦU -->
+        <div class="contact-card">
+          <h2>Gửi yêu cầu hỗ trợ</h2>
+          <form id="contactForm" class="contact-form">
+            <div class="form-row">
+              <label for="name">Tên của bạn</label>
+              <input type="text" id="name" required placeholder="Nhập tên">
+            </div>
+
+            <div class="form-row">
+              <label for="email">Email / Zalo</label>
+              <input type="text" id="email" required placeholder="Email hoặc số Zalo">
+            </div>
+
+            <div class="form-row">
+              <label for="orderId">ID đơn hàng (nếu có)</label>
+              <input type="text" id="orderId" placeholder="#123456">
+            </div>
+
+            <div class="form-row">
+              <label for="message">Nội dung cần hỗ trợ</label>
+              <textarea id="message" rows="4" required placeholder="Mô tả chi tiết vấn đề bạn gặp phải..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-contact">Gửi yêu cầu</button>
+            <p class="contact-small">
+              
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+
+  </main>
+
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        checkLoginAndFillForm();
+    });
+
+    // --- HÀM 1: KIỂM TRA LOGIN & TỰ ĐIỀN FORM ---
+    function checkLoginAndFillForm() {
+        const userStr = localStorage.getItem("user");
+        const authSection = document.getElementById("auth-section");
+
+        // Nếu chưa đăng nhập thì giữ nguyên nút Đăng nhập/Đăng ký mặc định
+        if (!userStr) return;
+
+        const user = JSON.parse(userStr);
+        // Lấy tên user 
+        const username = user.Username || user.username;
+        const balance = user.Balance || user.balance || 0;
+        const email = user.Email || user.email || "";
+
+        // 1. CẬP NHẬT HEADER (Hiển thị tên và số dư)
+        if (authSection) {
+            const moneyFormat = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(balance);
+            authSection.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+                    <a href="/user/html/profile.html" style="color: white; font-weight: 600; text-decoration: none; border-bottom: 1px dashed #fff;">
+                        Hi, ${username}
+                    </a>
+                    <span style="color: #ffc107; font-weight: bold;">(${moneyFormat})</span>
+                    <button onclick="logout()" style="background: #e53935; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">Thoát</button>
+                </div>
+            `;
+        }
+
+        // 2. TỰ ĐỘNG ĐIỀN THÔNG TIN VÀO FORM LIÊN HỆ 
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        
+        if (nameInput) nameInput.value = username; 
+        if (emailInput) emailInput.value = email;  
+    }
+
+    // --- HÀM 2: XỬ LÝ GỬI FORM ---
+    const contactForm = document.getElementById("contactForm");
+    if (contactForm) {
+        contactForm.addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const btn = document.querySelector(".btn-contact");
+            const originalText = btn.innerText;
+            btn.innerText = "Đang gửi...";
+            btn.disabled = true;
+
+            const data = {
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                orderId: document.getElementById("orderId").value,
+                message: document.getElementById("message").value
+            };
+
+            try {
+                const res = await fetch('/api/support/send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await res.json();
+                
+                if (result.success) {
+                    alert("✅ " + result.message);
+                    this.reset();
+                    // Nếu đang đăng nhập thì điền lại tên sau khi reset
+                    checkLoginAndFillForm(); 
+                } else {
+                    alert("❌ Lỗi: " + result.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Lỗi kết nối Server!");
+            } finally {
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        });
+    }
+
+    // --- HÀM 3: ĐĂNG XUẤT ---
+    function logout() {
+        if(confirm("Bạn muốn đăng xuất?")) {
+            localStorage.removeItem("user");
+            localStorage.removeItem("token");
+            window.location.reload(); 
+        }
+    }
+</script>
+
+<footer class="custom-footer">
+
+  <div class="footer-row">
+
+    <!-- Cột 1 -->
+    <div class="footer-col">
+      <p>Địa chỉ: Cẩm Sơn - Anh Sơn - Nghệ An</p>
+      <p>© 2025, Copyright by XOPSCAAMACC - Shop Acc Uy Tín.</p>
+
+      <div class="footer-box hotline-box">
+        <div class="icon-call">📞</div>
+        <div>
+          <p><span class="yellow">Hotline:</span> 0966 344 123</p>
+          <p style="font-weight: bold;">Hoàng Tuấn Hưng</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cột 2 -->
+    <div class="footer-col">
+      <p>Thời gian làm việc: <b class="white">GIAO DỊCH TỰ ĐỘNG 24/24</b> các ngày trong tuần</p>
+
+      <p>Acc đã bán ra: <span class="yellow">204.267</span></p>
+      <p>Tổng số thành viên: <span class="yellow">286.253</span></p>
+      <p>Đang online: <span id="online" class="yellow">1</span></p>
+      <p>Số lần truy cập: <span class="yellow">40.105.320</span></p>
+    </div>
+
+    <!-- Cột 3 -->
+    <div class="footer-col">
+      <p>Liên kết chia sẻ:</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/varst.inv" target="_blank"><img src="fb.png"></a>
+        <a href="https://www.youtube.com/@XopsCamAcc" target="_blank"><img src="yt.png"></a>
+        <a href="https://www.instagram.com/hungw_ht/" target="_blank"><img src="ig.png"></a>
+        <a href="https://www.tiktok.com/@ten_tiktok" target="_blank"><img src="news.png"></a>
+        <a href="https://www.pinterest.com/#shop" target="_blank"><img src="pin.png"></a>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+</html>
